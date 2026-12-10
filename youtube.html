@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pau Martí Felip - YouTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M21 6H3V5h18v1zm0 5H3v1h18v-1zm0 6H3v1h18v-1z" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M16.3 15.6 21 20.3l-.7.7-4.7-4.7A7.5 7.5 0 1 1 16.3 15.6zM10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z" fill="currentColor"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm6.91 9a6.97 6.97 0 0 1-5.91 5.92V21h-2v-3.08A6.97 6.97 0 0 1 5.09 12h2.02a5 5 0 0 0 9.78 0h2.02zM12 4c1.1 0 2 .9 2 2v6a2 2 0 0 1-4 0V6c0-1.1.9-2 2-2z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M20 12h-8v8h-1v-8H3v-1h8V3h1v8h8v1z" fill="currentColor" stroke="currentColor" stroke-width=".6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2zm10-2.65V19H4v-1.65l2-1.88v-5.15C6 7.4 7.56 5.1 10 4.34v-.38c0-1.42 1.49-2.5 2.99-1.76.65.32 1.01 1.03 1.01 1.76v.39c2.44.75 4 3.06 4 5.98v5.15l2 1.87zm-1 .42-2-1.88v-5.47c0-2.47-1.19-4.36-3.13-5.1-1.26-.53-2.64-.5-3.84.03C8.15 6.11 7 7.99 7 10.42v5.47l-2 1.88V18h14v-.23z" fill="currentColor"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 21V10.08l8-6.96 8 6.96V21h-6v-6h-4v6H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shorts" viewBox="0 0 24 24"><path d="M10 14.65v-5.3L15 12l-5 2.65zm7.77-4.33-1.2-.5L18 9.06a3.74 3.74 0 0 0 1.95-3.95 3.6 3.6 0 0 0-2.33-2.81 3.84 3.84 0 0 0-3.32.25L6.55 6.7A3.71 3.71 0 0 0 4.6 9.97a3.64 3.64 0 0 0 2.42 3.67l1.2.49-1.43.77a3.74 3.74 0 0 0-1.95 3.95 3.6 3.6 0 0 0 2.33 2.81 3.84 3.84 0 0 0 3.32-.25l7.75-4.13a3.71 3.71 0 0 0 1.95-3.27 3.64 3.64 0 0 0-2.42-3.67zm-.47 6.12-7.75 4.13a2.84 2.84 0 0 1-2.46.18 2.6 2.6 0 0 1-1.69-2.04 2.74 2.74 0 0 1 1.44-2.92l3.5-1.88-3.3-1.37A2.64 2.64 0 0 1 5.6 9.98a2.71 2.71 0 0 1 1.42-2.4l7.75-4.13a2.84 2.84 0 0 1 2.46-.18 2.6 2.6 0 0 1 1.69 2.04 2.74 2.74 0 0 1-1.44 2.92l-3.5 1.88 3.3 1.37a2.64 2.64 0 0 1 1.46 2.55 2.71 2.71 0 0 1-1.42 2.4z" fill="currentColor"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.4 18.4-.7-.7 5.6-5.6-5.7-5.7.7-.7 6.4 6.4-6.3 6.3z" fill="currentColor"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m18 9.28-6.35 6.35-6.37-6.35.72-.71 5.64 5.65 5.65-5.65z" fill="currentColor"/></symbol>
+    <symbol id="i-channel" viewBox="0 0 24 24"><path d="M4 20h14v1H3V6h1v14zM6 3v15h15V3H6zm2.02 14c.36-2.13 1.93-4.1 5.48-4.1s5.12 1.97 5.48 4.1H8.02zM11 8.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1-5 0zm3.21 3.43A3.5 3.5 0 1 0 12.79 11.93C9.2 12.2 7.13 14.42 7 18V4h13v14c-.13-3.58-2.2-5.8-5.79-6.07z" fill="currentColor"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M14.97 16.95 10 13.87V7h2v5.76l4.03 2.49-1.06 1.7zM12 3a9 9 0 0 0-9 9H1l3 3.5L7 12H5a7 7 0 1 1 2.1 5.01l-1.42 1.41A9 9 0 1 0 12 3z" fill="currentColor"/></symbol>
+    <symbol id="i-playlist" viewBox="0 0 24 24"><path d="M22 7H2v1h20V7zm-9 5H2v-1h11v1zm0 4H2v-1h11v1zm2 3v-8l7 4-7 4z" fill="currentColor"/></symbol>
+    <symbol id="i-later" viewBox="0 0 24 24"><path d="M14.97 16.95 10 13.87V7h2v5.76l4.03 2.49-1.06 1.7zM12 3c-4.96 0-9 4.04-9 9s4.04 9 9 9 9-4.04 9-9-4.04-9-9-9m0-1c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z" fill="currentColor"/></symbol>
+    <symbol id="i-like" viewBox="0 0 24 24"><path d="M18.77 11h-4.23l1.52-4.94C16.38 5.03 15.54 4 14.38 4c-.58 0-1.14.24-1.52.65L7 11H3v10h4h1h9.43c1.06 0 1.98-.67 2.19-1.61l1.34-6C21.23 12.15 20.18 11 18.77 11zM7 20H4v-8h3v8zm12.98-6.83-1.34 6c-.1.48-.61.83-1.21.83H8v-8.61l5.6-6.06c.19-.21.48-.33.78-.33.26 0 .5.11.63.3.07.1.15.26.09.47l-1.52 4.94-.4 1.29h5.58c.41 0 .8.17 1.03.46.13.15.26.39.19.71z" fill="currentColor"/></symbol>
+    <symbol id="i-myvideos" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4V8zm11-5v18H3V3h18zm-1 1H4v16h16V4z" fill="currentColor"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M17 18v1H6v-1h11zm-.5-6.6-.7-.7-3.8 3.7V4h-1v10.4l-3.8-3.8-.7.7 5 5 5-4.9z" fill="currentColor"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 16.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zM10.5 12c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5zm0-6c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5 1.5z" fill="currentColor"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 9h3a3 3 0 0 1 0 6h-3v1h3a4 4 0 0 0 0-8h-3v1zm-4 6H7a3 3 0 0 1 0-6h3V8H7a4 4 0 0 0 0 8h3v-1zm-2-3.5h8v1H8v-1z" fill="currentColor"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.6-1.4zM5.5 7A1.5 1.5 0 1 1 7 5.5 1.5 1.5 0 0 1 5.5 7z" fill="currentColor"/></symbol>
+    <symbol id="i-community" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0-6a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm6.5 6.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM9 12.5c-3.6 0-6 2-6 5V20h12v-2.5c0-3-2.4-5-6-5zM14 19H4v-1.5c0-2.4 2-4 5-4s5 1.6 5 4V19zm1.5-6.6c-.5 0-1 .1-1.4.2.3.3.6.6.8.9.2 0 .4-.1.6-.1 2.3 0 4.5 1.2 4.5 3.6V19h-3v1h4v-2.9c0-3-2.6-4.7-5.5-4.7z" fill="currentColor"/></symbol>
+    <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M12 4C7.03 4 3 8.03 3 13v6h2v-6a7 7 0 0 1 14 0v6h2v-6c0-4.97-4.03-9-9-9zm0 4a5 5 0 0 0-5 5v6h2v-6a3 3 0 0 1 6 0v6h2v-6a5 5 0 0 0-5-5zm0 4a1 1 0 0 0-1 1v6h2v-6a1 1 0 0 0-1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-play-small" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m12.71 12 8.15 8.15-.71.71L12 12.71l-8.15 8.15-.71-.71L11.29 12 3.15 3.85l.71-.71L12 11.29l8.15-8.15.71.71L12.71 12z" fill="currentColor"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m14.06 7.6 2.34 2.34L6.34 20H4v-2.34L14.06 7.6m4.02-4.42-1.84 1.84 2.75 2.75 1.84-1.84-2.75-2.75zM14.06 6.19 3 17.25V21h3.75L17.81 9.94l-3.75-3.75z" fill="currentColor"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M19 4h-1V2h-1v2H7V2H6v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9h16v10zm0-11H4V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2zM7 12h3v3H7z" fill="currentColor"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm1 1v5h5V5H5zm8-1h7v7h-7V4zm1 1v5h5V5h-5zM4 13h7v7H4v-7zm1 1v5h5v-5H5zm8-1h7v7h-7v-7zm1 1v5h5v-5h-5z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" id="menu-toggle" class="icon-btn" aria-label="Menú">
+        <svg width="24" height="24"><use href="#i-menu"/></svg>
+      </button>
+      <a href="index.html" class="yt-logo" aria-label="Volver al menú" title="Volver al menú">
+        <svg class="yt-logo-badge" viewBox="0 0 29 20" width="29" height="20" aria-hidden="true">
+          <path d="M28.4 3.1A3.6 3.6 0 0 0 25.8.6C23.6 0 14.5 0 14.5 0S5.4 0 3.2.6A3.6 3.6 0 0 0 .6 3.1C0 5.4 0 10 0 10s0 4.6.6 6.9a3.6 3.6 0 0 0 2.6 2.5c2.2.6 11.3.6 11.3.6s9.1 0 11.3-.6a3.6 3.6 0 0 0 2.6-2.5c.6-2.3.6-6.9.6-6.9s0-4.6-.6-6.9z" fill="#FF0033"/>
+          <path d="m11.6 14.3 7.5-4.3-7.5-4.3z" fill="#fff"/>
+        </svg>
+        <span class="yt-logo-word">Premium</span>
+        <span class="yt-country">ES</span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <form id="global-search-form" class="search-form" role="search">
+        <input type="search" id="global-search" placeholder="Buscar" aria-label="Buscar vídeos" autocomplete="off" />
+        <button type="submit" class="search-submit" aria-label="Buscar">
+          <svg width="24" height="24"><use href="#i-search"/></svg>
+        </button>
+      </form>
+      <button type="button" class="mic-btn" aria-label="Buscar por voz" title="Buscar por voz">
+        <svg width="24" height="24"><use href="#i-mic"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" id="open-create-btn" class="btn-create">
+        <svg width="24" height="24"><use href="#i-plus"/></svg>
+        <span>Crear</span>
+      </button>
+      <button type="button" class="icon-btn notif-btn" aria-label="Notificaciones">
+        <svg width="24" height="24"><use href="#i-bell"/></svg>
+        <span class="notif-badge">2</span>
+      </button>
+      <img class="avatar-sm" src="assets/avatar.jpg" alt="Pau Martí Felip" />
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación lateral">
+      <div class="sidebar-group">
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-home"/></svg><span>Inicio</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-shorts"/></svg><span>Shorts</span></button>
+        <a href="planificador.html" class="sidebar-item sidebar-link"><svg width="24" height="24"><use href="#i-calendar"/></svg><span>Planificación</span></a>
+        <a href="index.html" class="sidebar-item sidebar-link"><svg width="24" height="24"><use href="#i-grid"/></svg><span>Menú principal</span></a>
+      </div>
+
+      <div class="sidebar-group">
+        <button type="button" class="sidebar-heading">Suscripciones <svg width="20" height="20"><use href="#i-chev"/></svg></button>
+        <div id="subs-list"></div>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-chev-down"/></svg><span>Mostrar más</span></button>
+      </div>
+
+      <div class="sidebar-group">
+        <button type="button" class="sidebar-heading">Tú <svg width="20" height="20"><use href="#i-chev"/></svg></button>
+        <button type="button" class="sidebar-item active"><svg width="24" height="24"><use href="#i-channel"/></svg><span>Tu canal</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-history"/></svg><span>Historial</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-playlist"/></svg><span>Listas de reproducción</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-later"/></svg><span>Ver más tarde</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-like"/></svg><span>Vídeos que me gustan</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-myvideos"/></svg><span>Mis vídeos</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-download"/></svg><span>Descargas</span></button>
+        <button type="button" class="sidebar-item"><svg width="24" height="24"><use href="#i-chev-down"/></svg><span>Mostrar más</span></button>
+      </div>
+
+      <footer class="sidebar-footer">
+        Información · Prensa · Derechos de autor · Contacto · Creadores · Anunciar · Desarrolladores<br /><br />
+        Términos · Privacidad · Política y seguridad<br /><br />
+        <span>© 2026 Google LLC</span>
+      </footer>
+    </aside>
+
+    <main class="main-content">
+      <div class="channel-container">
+        <section class="channel-banner" aria-label="Banner del canal">
+          <img src="assets/banner.jpg" alt="Google & Higgsfield Artificial Intelligence · subscríbete" />
+        </section>
+
+        <section class="channel-header">
+          <img class="channel-avatar" src="assets/avatar.jpg" alt="Foto de perfil de Pau Martí Felip" />
+
+          <div class="channel-info">
+            <h1>Pau Martí Felip</h1>
+            <p class="channel-meta">
+              <strong>@paumartifelip</strong>
+              <span class="dot">•</span> 11,6 K suscriptores
+              <span class="dot">•</span> <span id="video-total-count">534</span> vídeos
+            </p>
+            <button type="button" id="bio-toggle" class="channel-bio">
+              🚀 TOP 1 Experto Google IA en España <strong>...más</strong>
+            </button>
+            <p class="channel-link">
+              <svg width="16" height="16"><use href="#i-link"/></svg>
+              <a href="https://skool.com/iaparavivirmejor" target="_blank" rel="noopener">skool.com/iaparavivirmejor</a>
+            </p>
+            <p class="channel-promo">
+              <svg width="14" height="14" class="promo-icon"><use href="#i-tag"/></svg>
+              <span class="promo-green">0 € el primer mes</span>
+              <span>después, paga solo 5,99 € al mes</span>
+            </p>
+
+            <div class="channel-actions">
+              <button type="button" class="btn-pill">Personalizar canal</button>
+              <button type="button" id="manage-videos-btn" class="btn-pill">Gestionar vídeos</button>
+              <button type="button" class="btn-pill"><svg width="24" height="24"><use href="#i-community"/></svg>Comunidad</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-notebook"><svg width="20" height="20"><use href="#i-notebook"/></svg>Notebook</button>
+        </section>
+      </div>
+
+      <nav class="channel-tabs-bar" aria-label="Pestañas del canal">
+        <div class="channel-tabs-inner">
+          <button type="button" class="channel-tab active" data-tab="videos">Vídeos</button>
+          <button type="button" class="channel-tab" data-tab="shorts">Shorts</button>
+          <button type="button" class="channel-tab" data-tab="live">En directo</button>
+          <button type="button" class="channel-tab" data-tab="playlists">Listas</button>
+          <button type="button" class="channel-tab" data-tab="posts">Publicaciones</button>
+          <button type="button" class="channel-tab" data-tab="members">Miembros</button>
+          <div class="channel-search-inline">
+            <button type="button" id="inline-search-toggle" class="icon-btn" aria-label="Buscar en el canal">
+              <svg width="24" height="24"><use href="#i-search"/></svg>
+            </button>
+            <input type="search" id="inline-search-input" class="hidden" placeholder="Buscar" />
+          </div>
+        </div>
+      </nav>
+
+      <div class="channel-container">
+        <div class="filter-bar" id="filter-bar">
+          <div class="sort-wrap">
+            <button type="button" id="sort-btn" class="filter-chip active">
+              <span id="sort-label">Más recientes</span>
+              <svg width="20" height="20"><use href="#i-chev-down"/></svg>
+            </button>
+            <div id="sort-menu" class="popup-menu hidden" role="menu">
+              <button type="button" role="menuitem" data-sort="recent">Más recientes</button>
+              <button type="button" role="menuitem" data-sort="popular">Populares</button>
+              <button type="button" role="menuitem" data-sort="oldest">Más antiguos</button>
+            </div>
+          </div>
+          <button type="button" class="filter-chip" data-filter="members">Solo para miembros</button>
+          <button type="button" class="filter-chip" data-filter="public">Público</button>
+        </div>
+
+        <section id="video-grid" class="video-grid" aria-live="polite"></section>
+        <div id="empty-tab" class="empty-tab hidden"></div>
+      </div>
+    </main>
+  </div>
+
+  <button type="button" id="fab-create" class="fab" aria-label="Planificar vídeo" title="Planificar vídeo">
+    <svg width="24" height="24"><use href="#i-pencil"/></svg>
+  </button>
+
+  <!-- Menú contextual de tarjeta -->
+  <div id="card-menu" class="popup-menu card-menu hidden" role="menu">
+    <button type="button" data-action="open">Ver vídeo</button>
+    <button type="button" data-action="copy">Copiar título</button>
+    <button type="button" data-action="delete" class="danger">Eliminar de la planificación</button>
+  </div>
+
+  <!-- Modal descripción -->
+  <div id="about-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="about-title">Descripción</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Cerrar"><svg width="24" height="24"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="about-text">🚀 TOP 1 Experto Google IA en España.<br />Te enseño a usar la inteligencia artificial de Google, Higgsfield y las mejores herramientas de IA para crear vídeos, anuncios y negocios — paso a paso y sin experiencia.</p>
+      <h3 class="about-sub">Enlaces</h3>
+      <p class="channel-link"><svg width="16" height="16"><use href="#i-link"/></svg><a href="https://skool.com/iaparavivirmejor" target="_blank" rel="noopener">skool.com/iaparavivirmejor</a></p>
+      <h3 class="about-sub">Más información</h3>
+      <ul class="about-list">
+        <li>youtube.com/@paumartifelip</li>
+        <li>11,6 K suscriptores</li>
+        <li><span id="about-count">534</span> vídeos</li>
+        <li>España</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modal crear / planificar vídeo -->
+  <div id="create-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="create-modal-title">Planificar nuevo vídeo</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Cerrar"><svg width="24" height="24"><use href="#i-close"/></svg></button>
+      </div>
+      <form id="create-video-form" class="modal-form">
+        <div class="create-grid">
+          <div class="create-fields">
+            <label>Título <span class="char-count" id="title-count">0/100</span>
+              <input type="text" id="new-title" maxlength="100" placeholder="Cómo usar Google Gemini 5 paso a paso" required />
+            </label>
+            <label>Texto de la miniatura
+              <input type="text" id="new-thumb-text" maxlength="40" placeholder="GEMINI 5" />
+            </label>
+            <label>Imagen de miniatura (opcional)
+              <input type="file" id="new-thumb-file" accept="image/*" />
+            </label>
+            <label>Enlace de YouTube (opcional)
+              <input type="url" id="new-url" placeholder="https://youtu.be/..." />
+            </label>
+            <div class="modal-row">
+              <label>Duración
+                <input type="text" id="new-duration" placeholder="10:15" value="10:15" />
+              </label>
+              <label>Visibilidad
+                <select id="new-visibility">
+                  <option value="public">Público</option>
+                  <option value="members">Solo para miembros</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="create-preview">
+            <span class="preview-label">Vista previa</span>
+            <div id="create-preview-card"></div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-pill" data-close>Cancelar</button>
+          <button type="submit" class="btn-pill btn-primary">Añadir al canal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal reproductor -->
+  <div id="player-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="player-title">
+    <div class="modal-card modal-player">
+      <div id="player-preview" class="player-preview"></div>
+      <div class="player-info">
+        <h2 id="player-title">Título</h2>
+        <div class="player-row">
+          <img class="avatar-md" src="assets/avatar.jpg" alt="" />
+          <div>
+            <strong>Pau Martí Felip</strong>
+            <div class="muted">11,6 K suscriptores</div>
+          </div>
+          <a id="player-yt-link" class="btn-pill" target="_blank" rel="noopener">Abrir en YouTube</a>
+          <button type="button" class="btn-pill" data-close>Cerrar</button>
+        </div>
+        <p id="player-stats" class="player-stats"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="canal-data.js"></script>
+  <script>
+    const BASE_VIDEO_COUNT = Canal.BASE_VIDEO_COUNT;
+
+    const SUBSCRIPTIONS = [
+      ["LABS", "#111"], ["Tito Kolde", "#2563eb"], ["Gerard Romero", "#334155"], ["Ibai", "#7c3aed"],
+      ["YoSoyPlex", "#0f0f0f"], ["The Wild Project", "#ca8a04"], ["Euge Oller", "#0e7490"],
+    ];
+
+    // ---------- Estado ----------
+    let videos = loadVideos();
+    let currentTab = "videos";
+    let currentFilter = "all";
+    let currentSort = "recent";
+    let searchQuery = "";
+    let menuVideo = null;
+    let pendingThumbData = null;
+
+    const $ = (id) => document.getElementById(id);
+    const grid = $("video-grid");
+    const emptyTab = $("empty-tab");
+    const filterBar = $("filter-bar");
+
+    function loadVideos() { return Canal.loadVideos(); }
+    function saveVideos() {
+      if (!Canal.saveVideos(videos)) toast("No se pudo guardar (la imagen es demasiado grande)");
+    }
+
+    function parseViews(v) {
+      const n = parseFloat(String(v).replace(/\s/g, "").replace(",", "."));
+      if (isNaN(n)) return 0;
+      return /K/i.test(v) ? n * 1000 : /M/i.test(v) ? n * 1e6 : n;
+    }
+
+    function extractYtId(url) {
+      const m = String(url || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    // ---------- Render ----------
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function buildThumb(video) {
+      const wrap = el("div", "thumb-wrap");
+      if (video.thumb) {
+        const img = el("img", "thumb-img");
+        img.src = video.thumb;
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = () => {
+          if (video.ytId && !img.dataset.fallback) {
+            img.dataset.fallback = "1";
+            img.src = `https://i.ytimg.com/vi/${video.ytId}/hqdefault.jpg`;
+          }
+        };
+        wrap.appendChild(img);
+      } else {
+        wrap.appendChild(buildGeneratedArt(video));
+      }
+      wrap.appendChild(el("span", "thumb-duration", video.duration || "10:00"));
+      if (video.progress) {
+        const bar = el("div", "thumb-progress");
+        const fill = el("div", "thumb-progress-fill");
+        fill.style.width = `${Math.min(100, video.progress)}%`;
+        bar.appendChild(fill);
+        wrap.appendChild(bar);
+      }
+      return wrap;
+    }
+
+    // Miniatura generada estilo "liquid glass" para vídeos planificados sin imagen
+    const PALETTES = [
+      ["#7c3aed", "#c4b5fd", "#facc15"], ["#2563eb", "#93c5fd", "#ffffff"], ["#f97316", "#fde68a", "#111827"],
+      ["#059669", "#a7f3d0", "#ffffff"], ["#e11d48", "#fecdd3", "#ffffff"], ["#0ea5e9", "#e0f2fe", "#1e3a8a"],
+    ];
+    function buildGeneratedArt(video) {
+      const [a, b, ink] = PALETTES[(video.palette ?? 0) % PALETTES.length];
+      const art = el("div", "thumb-art");
+      art.style.background = `radial-gradient(circle at 80% 20%, ${b}, transparent 55%), linear-gradient(135deg, ${a}, ${b})`;
+      const face = el("img", "thumb-face");
+      face.src = "assets/avatar.jpg";
+      face.alt = "";
+      const glass = el("div", "thumb-glass");
+      const head = el("div", "thumb-headline", (video.thumbTitle || video.title).toUpperCase());
+      head.style.color = ink;
+      glass.appendChild(head);
+      art.append(face, glass, el("span", "blob b1"), el("span", "blob b2"));
+      return art;
+    }
+
+    function buildCard(video) {
+      const card = el("article", "video-card");
+      card.tabIndex = 0;
+      card.addEventListener("click", () => openPlayer(video));
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter") openPlayer(video); });
+
+      const meta = el("div", "video-meta-row");
+      const col = el("div", "video-text");
+      col.appendChild(el("h3", "video-title", video.title));
+      const stats = el("div", "video-stats");
+      stats.innerHTML = `<svg width="14" height="14"><use href="#i-play-small"/></svg>`;
+      stats.append(`${video.views} `, el("span", "age", video.age));
+      if (video.visibility === "members") stats.appendChild(el("span", "member-pill", "Miembros"));
+      if (video.planned) stats.appendChild(el("span", "planned-pill", "Planificado"));
+      col.appendChild(stats);
+
+      const more = el("button", "more-btn");
+      more.type = "button";
+      more.setAttribute("aria-label", "Acciones");
+      more.innerHTML = `<svg width="24" height="24"><use href="#i-dots"/></svg>`;
+      more.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openCardMenu(video, more);
+      });
+
+      meta.append(col, more);
+      card.append(buildThumb(video), meta);
+      return card;
+    }
+
+    const EMPTY_STATES = {
+      shorts: ["⚡", "Aún no hay Shorts planificados", "Los Shorts que subas aparecerán aquí."],
+      live: ["🔴", "No hay emisiones en directo", "Programa un directo para que aparezca aquí."],
+      playlists: ["📑", "Listas de reproducción", "Google IA · Higgsfield · Anuncios con IA · Gemini"],
+      posts: ["💬", "Publicaciones de la comunidad", "Comparte novedades, encuestas e imágenes con tus suscriptores."],
+      members: ["⭐", "Contenido exclusivo para miembros", "0 € el primer mes, después 5,99 € al mes."],
+    };
+
+    function showEmpty(icon, title, sub) {
+      emptyTab.innerHTML = "";
+      emptyTab.append(el("div", "empty-icon", icon), el("h3", null, title), el("p", null, sub));
+      emptyTab.classList.remove("hidden");
+    }
+
+    function render() {
+      const total = BASE_VIDEO_COUNT + videos.length;
+      $("video-total-count").textContent = total;
+      $("about-count").textContent = total;
+
+      if (currentTab !== "videos") {
+        grid.classList.add("hidden");
+        filterBar.classList.add("hidden");
+        showEmpty(...EMPTY_STATES[currentTab]);
+        return;
+      }
+      filterBar.classList.remove("hidden");
+      emptyTab.classList.add("hidden");
+
+      const q = searchQuery.toLowerCase();
+      let list = videos.filter((v) => {
+        if (currentFilter !== "all" && v.visibility !== currentFilter) return false;
+        return !q || v.title.toLowerCase().includes(q) || (v.thumbTitle || "").toLowerCase().includes(q);
+      });
+
+      if (currentSort === "popular") list.sort((a, b) => parseViews(b.views) - parseViews(a.views));
+      else if (currentSort === "oldest") list.sort((a, b) => a.order - b.order);
+      else list.sort((a, b) => b.order - a.order);
+
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.classList.add("hidden");
+        showEmpty("🔍", "No se han encontrado vídeos", "Prueba con otro filtro o búsqueda.");
+        return;
+      }
+      grid.classList.remove("hidden");
+      const frag = document.createDocumentFragment();
+      list.forEach((v) => frag.appendChild(buildCard(v)));
+      grid.appendChild(frag);
+    }
+
+    function renderSubs() {
+      const box = $("subs-list");
+      SUBSCRIPTIONS.forEach(([name, color]) => {
+        const b = el("button", "sidebar-item");
+        b.type = "button";
+        const dot = el("span", "sub-dot", name[0]);
+        dot.style.background = color;
+        b.append(dot, el("span", "sub-name", name), el("span", "live-dot"));
+        box.appendChild(b);
+      });
+    }
+
+    // ---------- Reproductor ----------
+    function openPlayer(video) {
+      const box = $("player-preview");
+      box.innerHTML = "";
+      if (video.ytId) {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${video.ytId}?autoplay=1&rel=0`;
+        iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        iframe.allowFullscreen = true;
+        iframe.title = video.title;
+        box.appendChild(iframe);
+        $("player-yt-link").href = `https://www.youtube.com/watch?v=${video.ytId}`;
+        $("player-yt-link").classList.remove("hidden");
+      } else {
+        box.appendChild(buildThumb(video));
+        $("player-yt-link").classList.add("hidden");
+      }
+      $("player-title").textContent = video.title;
+      $("player-stats").textContent = `${video.views} visualizaciones · ${video.age}${video.visibility === "members" ? " · Solo para miembros" : ""}`;
+      openModal("player-modal");
+    }
+
+    // ---------- Modales ----------
+    function openModal(id) {
+      $(id).classList.remove("hidden");
+      document.body.classList.add("modal-open");
+    }
+    function closeModal(modal) {
+      modal.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+      if (modal.id === "player-modal") $("player-preview").innerHTML = "";
+      if (modal.id === "create-modal") resetCreateForm();
+    }
+    document.querySelectorAll(".modal-backdrop").forEach((m) => {
+      m.addEventListener("click", (e) => {
+        if (e.target === m || e.target.closest("[data-close]")) closeModal(m);
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".modal-backdrop:not(.hidden)").forEach(closeModal);
+      closeMenus();
+    });
+
+    // ---------- Menús ----------
+    function closeMenus() {
+      $("card-menu").classList.add("hidden");
+      $("sort-menu").classList.add("hidden");
+    }
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".popup-menu, #sort-btn, .more-btn")) closeMenus();
+    });
+
+    function openCardMenu(video, anchor) {
+      menuVideo = video;
+      const menu = $("card-menu");
+      menu.classList.remove("hidden");
+      const r = anchor.getBoundingClientRect();
+      const left = Math.min(window.innerWidth - menu.offsetWidth - 12, r.left);
+      menu.style.left = `${left}px`;
+      menu.style.top = `${r.bottom + window.scrollY + 4}px`;
+    }
+
+    $("card-menu").addEventListener("click", (e) => {
+      const action = e.target.closest("button")?.dataset.action;
+      if (!action || !menuVideo) return;
+      const video = menuVideo;
+      closeMenus();
+      if (action === "open") openPlayer(video);
+      if (action === "copy") {
+        navigator.clipboard?.writeText(video.title);
+        toast("Título copiado");
+      }
+      if (action === "delete") {
+        videos = videos.filter((v) => v.id !== video.id);
+        saveVideos();
+        render();
+        toast("Vídeo eliminado de la planificación");
+      }
+    });
+
+    $("sort-btn").addEventListener("click", () => $("sort-menu").classList.toggle("hidden"));
+    $("sort-menu").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      currentSort = b.dataset.sort;
+      $("sort-label").textContent = b.textContent;
+      closeMenus();
+      render();
+    });
+
+    // ---------- Toast ----------
+    let toastTimer;
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    // ---------- Navegación / filtros / búsqueda ----------
+    $("menu-toggle").addEventListener("click", () => document.body.classList.toggle("sidebar-collapsed"));
+    $("bio-toggle").addEventListener("click", () => openModal("about-modal"));
+
+    document.querySelectorAll(".channel-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentTab = tab.dataset.tab;
+        document.querySelectorAll(".channel-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        render();
+      });
+    });
+
+    document.querySelectorAll(".filter-chip[data-filter]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const wasActive = chip.classList.contains("selected");
+        document.querySelectorAll(".filter-chip[data-filter]").forEach((c) => c.classList.remove("selected"));
+        currentFilter = wasActive ? "all" : chip.dataset.filter;
+        chip.classList.toggle("selected", !wasActive);
+        render();
+      });
+    });
+
+    function setSearch(value) {
+      searchQuery = value.trim();
+      if (currentTab !== "videos") document.querySelector('.channel-tab[data-tab="videos"]').click();
+      else render();
+    }
+    $("global-search-form").addEventListener("submit", (e) => { e.preventDefault(); setSearch($("global-search").value); });
+    $("global-search").addEventListener("input", (e) => setSearch(e.target.value));
+    $("inline-search-toggle").addEventListener("click", () => {
+      const input = $("inline-search-input");
+      input.classList.toggle("hidden");
+      if (!input.classList.contains("hidden")) input.focus();
+    });
+    $("inline-search-input").addEventListener("input", (e) => setSearch(e.target.value));
+
+    // ---------- Crear / planificar ----------
+    function draftVideo() {
+      const title = $("new-title").value.trim() || "Título de tu próximo vídeo";
+      return {
+        title,
+        thumbTitle: $("new-thumb-text").value.trim() || title,
+        duration: $("new-duration").value.trim() || "10:00",
+        views: "0",
+        age: "planificado",
+        visibility: $("new-visibility").value,
+        thumb: pendingThumbData || (extractYtId($("new-url").value) ? `https://i.ytimg.com/vi/${extractYtId($("new-url").value)}/hqdefault.jpg` : null),
+        palette: videos.length,
+        planned: true,
+      };
+    }
+    function updatePreview() {
+      $("title-count").textContent = `${$("new-title").value.length}/100`;
+      const box = $("create-preview-card");
+      box.innerHTML = "";
+      const card = buildCard(draftVideo());
+      card.style.pointerEvents = "none";
+      box.appendChild(card);
+    }
+    function resetCreateForm() {
+      $("create-video-form").reset();
+      pendingThumbData = null;
+    }
+    function openCreate() {
+      openModal("create-modal");
+      updatePreview();
+      $("new-title").focus();
+    }
+
+    ["new-title", "new-thumb-text", "new-duration", "new-visibility", "new-url"].forEach((id) =>
+      $(id).addEventListener("input", updatePreview)
+    );
+    $("new-thumb-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) { pendingThumbData = null; updatePreview(); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        // Reducimos la imagen para que quepa en localStorage
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 640; c.height = 360;
+          const ctx = c.getContext("2d");
+          const s = Math.max(640 / img.width, 360 / img.height);
+          ctx.drawImage(img, (640 - img.width * s) / 2, (360 - img.height * s) / 2, img.width * s, img.height * s);
+          pendingThumbData = c.toDataURL("image/jpeg", 0.82);
+          updatePreview();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("open-create-btn").addEventListener("click", openCreate);
+    $("manage-videos-btn").addEventListener("click", openCreate);
+    $("fab-create").addEventListener("click", openCreate);
+
+    $("create-video-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!$("new-title").value.trim()) return;
+      const ytId = extractYtId($("new-url").value);
+      const maxOrder = videos.reduce((m, v) => Math.max(m, v.order || 0), 0);
+      videos.unshift({ ...draftVideo(), id: String(Date.now()), ytId, order: maxOrder + 1 });
+      saveVideos();
+      closeModal($("create-modal"));
+      currentSort = "recent";
+      $("sort-label").textContent = "Más recientes";
+      document.querySelector('.channel-tab[data-tab="videos"]').click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      toast("Vídeo añadido al canal");
+    });
+
+    // ---------- Sombra de la barra de pestañas al fijarse ----------
+    const tabsBar = document.querySelector(".channel-tabs-bar");
+    new IntersectionObserver(([entry]) => tabsBar.classList.toggle("stuck", entry.intersectionRatio < 1), {
+      rootMargin: "-57px 0px 0px 0px",
+      threshold: [1],
+    }).observe(tabsBar);
+
+    renderSubs();
+    render();
+  </script>
+</body>
+</html>

@@ -548,3 +548,5 @@ body.sidebar-collapsed .main-content { margin-left: 0; }
   .mic-btn, .notif-btn { display: none; }
   .channel-container, .channel-tabs-inner { padding: 0 12px; }
 }
+
+.sidebar-link { color: var(--text); }

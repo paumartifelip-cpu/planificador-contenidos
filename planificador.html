@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planificación de contenidos · Pau Martí Felip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="planificador.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="back-link" title="Volver al menú">
+      <img src="assets/avatar.jpg" alt="" class="avatar" />
+      <div>
+        <strong>Planificación de contenidos</strong>
+        <span>Pau Martí Felip · @paumartifelip</span>
+      </div>
+    </a>
+    <nav class="app-nav" aria-label="Secciones">
+      <a href="index.html">Menú</a>
+      <a href="youtube.html">YouTube</a>
+      <a href="planificador.html" class="active" aria-current="page">Planificación</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="export-btn" title="Descargar copia de seguridad">Exportar</button>
+      <label class="btn btn-ghost" title="Cargar copia de seguridad">Importar<input type="file" id="import-input" accept="application/json" hidden /></label>
+      <button type="button" class="btn btn-primary" id="new-btn"><span class="plus">+</span> Nuevo contenido</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="stats" id="stats" aria-label="Resumen"></section>
+
+    <section class="toolbar">
+      <div class="view-switch" role="tablist" aria-label="Vista">
+        <button type="button" role="tab" class="active" data-view="board">Tablero</button>
+        <button type="button" role="tab" data-view="calendar">Calendario</button>
+        <button type="button" role="tab" data-view="list">Lista</button>
+      </div>
+      <div class="format-filters" id="format-filters"></div>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M16.3 15.6 21 20.3l-.7.7-4.7-4.7A7.5 7.5 0 1 1 16.3 15.6zM10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg>
+        <input type="search" id="search" placeholder="Buscar contenido" autocomplete="off" />
+      </div>
+    </section>
+
+    <section id="view-board" class="view board"></section>
+
+    <section id="view-calendar" class="view calendar-view hidden">
+      <div class="cal-head">
+        <div class="cal-nav">
+          <button type="button" class="btn btn-ghost" id="cal-today">Hoy</button>
+          <button type="button" class="icon-btn" id="cal-prev" aria-label="Mes anterior">‹</button>
+          <button type="button" class="icon-btn" id="cal-next" aria-label="Mes siguiente">›</button>
+          <h2 id="cal-title"></h2>
+        </div>
+        <span class="hint">Arrastra un contenido a otro día para cambiar la fecha · Haz clic en un día para crear</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="undated">
+        <h3>Sin fecha</h3>
+        <div id="undated-list" class="undated-list" data-drop-date=""></div>
+      </div>
+    </section>
+
+    <section id="view-list" class="view hidden">
+      <div class="table-wrap">
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th>Contenido</th>
+              <th>Formato</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Progreso</th>
+            </tr>
+          </thead>
+          <tbody id="list-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editor -->
+  <div class="modal-backdrop hidden" id="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <form class="modal" id="editor-form">
+      <div class="modal-head">
+        <h2 id="editor-title">Nuevo contenido</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-main">
+          <label class="field">Título
+            <input type="text" name="title" maxlength="100" required placeholder="Google Gemini 5: 10 cosas que antes no podías hacer" />
+          </label>
+          <div class="row-3">
+            <label class="field">Formato <select name="format"></select></label>
+            <label class="field">Estado <select name="status"></select></label>
+            <label class="field">Fecha de publicación <input type="date" name="date" /></label>
+          </div>
+          <div class="row-3">
+            <label class="field">Hora <input type="time" name="time" /></label>
+            <label class="field">Texto de miniatura <input type="text" name="thumbText" maxlength="40" placeholder="GEMINI 5" /></label>
+            <label class="field">Duración <input type="text" name="duration" placeholder="10:15" /></label>
+          </div>
+          <div class="row-2">
+            <label class="field">Enlace de YouTube <input type="url" name="url" placeholder="https://youtu.be/..." /></label>
+            <label class="field">Patrocinio <input type="text" name="sponsor" placeholder="Higgsfield, Google…" /></label>
+          </div>
+          <label class="field">Notas, gancho y guion
+            <textarea name="notes" rows="6" placeholder="Gancho de los primeros 30 segundos, puntos clave, CTA a Skool…"></textarea>
+          </label>
+        </div>
+
+        <aside class="form-side">
+          <div class="side-card">
+            <h3>Checklist <span id="check-count"></span></h3>
+            <div class="progress"><div id="check-bar"></div></div>
+            <ul id="checklist" class="checklist"></ul>
+            <div class="add-check">
+              <input type="text" id="new-check" placeholder="Añadir tarea" />
+              <button type="button" class="btn btn-ghost" id="add-check-btn">Añadir</button>
+            </div>
+          </div>
+          <div class="side-card" id="channel-card">
+            <h3>Página del canal</h3>
+            <p class="muted">Muestra este vídeo en tu página de YouTube como planificado (o publicado).</p>
+            <button type="button" class="btn btn-ghost full" id="send-channel-btn">▶ Enviar a la página del canal</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger" id="delete-btn">Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="canal-data.js"></script>
+  <script src="planificador.js"></script>
+</body>
+</html>
